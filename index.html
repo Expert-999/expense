@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title> | Expense Tracker</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-container": "#8f60fa", "tertiary-dim": "#8455ef", "error-dim": "#d7383b", "primary-fixed-dim": "#58e7ab",
+                        "error-container": "#9f0519", "surface-tint": "#69f6b8", "tertiary-fixed": "#bda2ff", "on-secondary-container": "#ffebeb",
+                        "on-secondary": "#490010", "surface-container-low": "#091328", "on-tertiary-fixed-variant": "#4600a8", "on-primary-fixed": "#00452d",
+                        "surface-container-high": "#141f38", "tertiary": "#ac8aff", "primary": "#69f6b8", "outline": "#6d758c",
+                        "on-error": "#490006", "tertiary-fixed-dim": "#b091ff", "outline-variant": "#40485d", "secondary": "#ff6f7e",
+                        "primary-dim": "#58e7ab", "on-tertiary": "#280067", "on-tertiary-fixed": "#1f0052", "surface-container": "#0f1930",
+                        "surface-container-highest": "#192540", "secondary-dim": "#ff6f7e", "error": "#ff716c", "background": "#060e20",
+                        "on-error-container": "#ffa8a3", "secondary-fixed": "#ffc2c5", "primary-fixed": "#69f6b8", "secondary-fixed-dim": "#ffaeb3",
+                        "surface-container-lowest": "#000000", "on-tertiary-container": "#000000", "surface-variant": "#192540", "secondary-container": "#b50036",
+                        "on-surface": "#dee5ff", "inverse-on-surface": "#4d556b", "on-primary-fixed-variant": "#006544", "on-secondary-fixed": "#6f001e",
+                        "primary-container": "#06b77f", "on-surface-variant": "#a3aac4", "surface-bright": "#1f2b49", "on-secondary-fixed-variant": "#a40030",
+                        "on-primary-container": "#002919", "surface-dim": "#060e20", "inverse-surface": "#faf8ff", "surface": "#060e20",
+                        "on-primary": "#005a3c", "inverse-primary": "#006d4a", "on-background": "#dee5ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"], "body": ["Inter"], "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="text-on-surface antialiased signature-glow min-h-screen pb-8">
+    <header class="bg-[#060e20] fixed flex justify-between items-center w-full px-6 py-4 max-w-full top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container border border-primary/20">
+                <img alt="User Profile" class="w-full h-full object-cover"
+                    src="https://ui-avatars.com/api/?name=The+Architect&background=0D8ABC&color=fff" />
+            </div>
+            <h1 class="text-xl font-extrabold tracking-tighter text-[#69f6b8] font-['Manrope']">The Architect</h1>
+        </div>
+        <button id="open-modal-btn" type="button"
+    class="text-[#69f6b8] hover:bg-[#0f1930] transition-colors active:scale-95 duration-200 p-2 rounded-xl">
+    <span class="material-symbols-outlined text-2xl">add_circle</span>
+</button>
+    </header>
+
+    <main class="pt-20 px-4 space-y-6">
+        <section class="grid grid-cols-2 gap-4">
+            <div class="col-span-2 p-6 rounded-xl bg-surface-container-high shadow-lg relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <span class="material-symbols-outlined text-6xl"
+                        style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+                </div>
+                <p class="text-on-surface-variant text-sm font-medium tracking-wide uppercase font-label">Total Balance
+                </p>
+                <h2 id="total-balance"
+                    class="text-4xl font-extrabold tracking-tight font-headline text-on-surface mt-1">₹0.00</h2>
+            </div>
+            <div class="p-5 rounded-xl bg-surface-container-low flex flex-col justify-between">
+                <div>
+                    <span class="material-symbols-outlined text-primary mb-2">arrow_downward</span>
+                    <p class="text-on-surface-variant text-xs font-medium font-label">Total Income</p>
+                </div>
+                <h3 id="total-income" class="text-xl font-bold font-headline text-primary mt-2">₹0.00</h3>
+            </div>
+            <div class="p-5 rounded-xl bg-surface-container-low flex flex-col justify-between">
+                <div>
+                    <span class="material-symbols-outlined text-secondary mb-2">arrow_upward</span>
+                    <p class="text-on-surface-variant text-xs font-medium font-label">Total Expenses</p>
+                </div>
+                <h3 id="total-expenses" class="text-xl font-bold font-headline text-secondary mt-2">₹0.00</h3>
+            </div>
+        </section>
+
+        <section class="p-6 rounded-xl bg-surface-container space-y-6">
+            <div class="flex justify-between items-center">
+                <h3 class="font-headline font-bold text-lg">Expense Distribution</h3>
+            </div>
+            <div class="flex items-center gap-8">
+                <div class="relative w-32 h-32 flex-shrink-0">
+                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                        <circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#192540" stroke-width="4">
+                        </circle>
+                        <circle id="chart-housing" class="donut-segment" cx="18" cy="18" fill="transparent" r="15.915"
+                            stroke="#ff6f7e" stroke-dasharray="0 100" stroke-dashoffset="0" stroke-width="4"></circle>
+                        <circle id="chart-food" class="donut-segment" cx="18" cy="18" fill="transparent" r="15.915"
+                            stroke="#ac8aff" stroke-dasharray="0 100" stroke-dashoffset="0" stroke-width="4"></circle>
+                        <circle id="chart-transport" class="donut-segment" cx="18" cy="18" fill="transparent" r="15.915"
+                            stroke="#69f6b8" stroke-dasharray="0 100" stroke-dashoffset="0" stroke-width="4"></circle>
+                        <circle id="chart-others" class="donut-segment" cx="18" cy="18" fill="transparent" r="15.915"
+                            stroke="#40485d" stroke-dasharray="0 100" stroke-dashoffset="0" stroke-width="4"></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span class="text-[10px] text-on-surface-variant font-medium">TOTAL</span>
+                        <span id="chart-total" class="text-sm font-bold">₹0</span>
+                    </div>
+                </div>
+                <div class="flex-1 space-y-3">
+                    <div class="flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-2"><span
+                                class="w-2 h-2 rounded-full bg-secondary"></span><span
+                                class="text-on-surface-variant">Housing</span></div>
+                        <span id="pct-housing" class="font-bold">0%</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span
+                                class="text-on-surface-variant">Food</span></div>
+                        <span id="pct-food" class="font-bold">0%</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span><span
+                                class="text-on-surface-variant">Transport</span></div>
+                        <span id="pct-transport" class="font-bold">0%</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-2"><span
+                                class="w-2 h-2 rounded-full bg-outline-variant"></span><span
+                                class="text-on-surface-variant">Other</span></div>
+                        <span id="pct-others" class="font-bold">0%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="font-headline font-bold text-lg">Recent History</h3>
+                <button class="text-primary text-sm font-medium" onclick="renderTransactions()">Clear Search</button>
+            </div>
+            <div class="relative flex-1 mb-4">
+                <span
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-xl">search</span>
+                <input id="search-input"
+                    class="w-full bg-surface-container-highest border-none rounded-xl py-3 pl-10 pr-4 text-sm text-on-surface focus:ring-1 focus:ring-primary/40 placeholder:text-outline-variant"
+                    placeholder="Search transactions..." type="text" />
+            </div>
+
+            <div id="transaction-list" class="space-y-2">
+            </div>
+        </section>
+    </main>
+
+    <div id="transaction-modal"
+        class="fixed inset-0 bg-background/80 backdrop-blur-sm z-[60] flex items-end justify-center hidden transition-opacity">
+        <div
+            class="bg-surface-container-highest w-full max-w-lg rounded-t-3xl p-8 space-y-6 transform transition-transform">
+            <div class="flex justify-between items-center">
+                <h3 class="font-headline font-extrabold text-xl">New Transaction</h3>
+                <button id="close-modal-btn" class="text-on-surface-variant"><span
+                        class="material-symbols-outlined">close</span></button>
+            </div>
+            <form id="transaction-form" class="space-y-4">
+                <div class="flex p-1 bg-surface-container rounded-xl">
+                    <button id="type-expense"
+                        class="flex-1 py-2 rounded-lg bg-primary text-on-primary-container text-xs font-bold transition-colors"
+                        type="button">EXPENSE</button>
+                    <button id="type-income"
+                        class="flex-1 py-2 rounded-lg text-on-surface-variant text-xs font-bold transition-colors"
+                        type="button">INCOME</button>
+                </div>
+                <div class="space-y-1">
+                    <label
+                        class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold ml-1">Amount</label>
+                    <input id="amount-input" required
+                        class="w-full bg-surface-container border-none rounded-xl py-4 text-2xl font-headline font-bold text-secondary focus:ring-2 focus:ring-secondary/20"
+                        placeholder="₹0.00" type="number" step="0.01" />
+                </div>
+                <div class="space-y-1">
+                    <label
+                        class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold ml-1">Title</label>
+                    <input id="title-input" required
+                        class="w-full bg-surface-container border-none rounded-xl py-3 text-sm text-on-surface focus:ring-1 focus:ring-primary/40"
+                        placeholder="e.g. Weekly Groceries" type="text" />
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label
+                            class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold ml-1">Category</label>
+                        <select id="category-input"
+                            class="w-full bg-surface-container border-none rounded-xl py-3 text-sm text-on-surface focus:ring-1 focus:ring-primary/40 appearance-none">
+                            <option value="Housing">Housing</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Other">Other</option>
+                            <option value="Income">Income (For Salary)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label
+                            class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold ml-1">Date</label>
+                        <input id="date-input" required
+                            class="w-full bg-surface-container border-none rounded-xl py-3 text-sm text-on-surface focus:ring-1 focus:ring-primary/40"
+                            type="date" />
+                    </div>
+                </div>
+                <button type="submit"
+                    class="w-full bg-primary-container text-on-primary-container font-bold py-4 rounded-xl shadow-lg active:scale-[0.98] transition-transform">
+                    Confirm Transaction
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- your whole UI code ABOVE -->
+
+</body>
+</html>
+</body>
+
+</html>

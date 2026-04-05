@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join The Architect | Expense Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #060e20; }
+        .headline { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 text-slate-200">
+
+    <div class="w-full max-w-md bg-slate-900/50 border border-slate-800 p-8 rounded-3xl shadow-2xl backdrop-blur-md">
+        <div class="text-center mb-8">
+            <h1 id="title" class="headline text-3xl font-extrabold text-[#69f6b8] mb-2">Login</h1>
+            <p class="text-slate-400 text-sm">Manage your architecture of wealth.</p>
+        </div>
+
+        <form id="authForm" class="space-y-5">
+            <div>
+                <label class="block text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-2 ml-1">Email Address</label>
+                <input id="email" type="email" required 
+                    class="w-full bg-slate-800 border-none rounded-xl py-3 px-4 text-white focus:ring-2 focus:ring-[#69f6b8]/20 transition-all outline-none placeholder:text-slate-600"
+                    placeholder="name@example.com">
+            </div>
+
+            <div>
+                <label class="block text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-2 ml-1">Password</label>
+                <input id="password" type="password" required 
+                    class="w-full bg-slate-800 border-none rounded-xl py-3 px-4 text-white focus:ring-2 focus:ring-[#69f6b8]/20 transition-all outline-none placeholder:text-slate-600"
+                    placeholder="••••••••">
+            </div>
+
+            <button id="authBtn" type="button"
+                class="w-full bg-[#69f6b8] text-[#002919] font-bold py-4 rounded-xl shadow-lg hover:brightness-110 active:scale-[0.98] transition-all mt-4">
+                Login
+            </button>
+        </form>
+
+        <div class="mt-8 text-center border-t border-slate-800 pt-6">
+            <p class="text-slate-400 text-sm">
+                Need an account? 
+                <button onclick="toggleMode()" class="text-[#69f6b8] font-semibold hover:underline">Switch to Sign Up</button>
+            </p>
+        </div>
+    </div>
+
+    <script type="module" src="auth.js"></script>
+</body>
+</html>
